@@ -201,3 +201,10 @@ node_modules/
 .npm
 .eslintcache
 .stylelintcache
+
+# ====================================
+# Índices de código (ai-init / cff-init)
+# ====================================
+.codegraph/
+.gitnexus/
+repomix-output.*
