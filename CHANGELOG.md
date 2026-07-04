@@ -7,6 +7,65 @@ y este proyecto adhiere a [Semantic Versioning](https://semver.org/lang/es/).
 
 ---
 
+## [2.0.0] - 2026-07-03
+
+Release de fundación de la v2, alineada con el estado del arte 2026 (ver
+`docs/framework-v2-analisis-y-diseno.md` para el análisis completo).
+
+### Added
+- **Skills** (`skills/`): `/discover`, `/worktree`, `/work`, `/ideation` migrados de
+  commands a Agent Skills (SKILL.md) — la superficie moderna del ecosistema
+- **Reglas compartidas** (`rules/`): `idioma.md`, `error-handling.md`,
+  `planner-contract.md` — fuente única de verdad; elimina ~590 líneas duplicadas
+  en los 11 agentes
+- **Hooks deterministas distribuidos** (`hooks/hooks.json`) con perfiles
+  `CFF_PROFILE=minimal|standard|strict`:
+  - `Stop`: gate de calidad — ejecuta el `test_command` del manifest e impide
+    terminar con tests rojos (exit 2)
+  - `PostToolUse` (Write|Edit): auto-format/lint del archivo tocado (ruff, prettier,
+    gofmt, rustfmt — detección automática)
+  - `SubagentStop`: registro en la sesión activa (reemplaza el TTS específico de Linux)
+- **Scripts deterministas** (`scripts/`): `cff-install.sh` (instalación idempotente),
+  `cff-feature.sh` (worktree + branch + sesión + manifest + puntero ACTIVE — nombres
+  consistentes generados por script, no por el LLM)
+- **Manifest estructurado por feature** (`.claude/sessions/manifest_{feature}.json`):
+  fase, intentos, branch, worktree, test_command — estado consultable por hooks
+- **`bin/cff-init`**: bootstrap portable de inteligencia de código (CodeGraph,
+  GitNexus, Repomix MCP) con degradación con gracia y verificación de frescura
+- **CI** (`.github/workflows/validate.yml` + `scripts/validate_plugin.py`):
+  validación estructural de manifiestos, frontmatter, hooks, scripts y placeholders
+
+### Changed
+- Agentes **agnósticos de stack**: detectan el gestor de paquetes del proyecto
+  (elimina "poetry NO pip" hardcodeado en agentes frontend)
+- `pydantic-ai-architect`: `model: opus` → `model: inherit`
+- `templates/CLAUDE.template.md`: reescrito slim (517 → ~70 líneas), referencia a
+  reglas del plugin en lugar de duplicarlas
+- `/work` acepta argumento de feature y usa el puntero `ACTIVE` (elimina la
+  ambigüedad del glob con múltiples features)
+- Versiones alineadas: plugin.json = marketplace.json = README = 2.0.0
+- Descripción del plugin sin claims no medidos
+
+### Fixed
+- **Bug worktree/auto-install**: el CLAUDE.md instalado y no commiteado no existía
+  dentro del worktree; `cff-feature.sh` ahora lo copia explícitamente
+- Placeholders de plantilla sin sustituir (usuario de GitHub y email de ejemplo) en README, CHANGELOG y marketplace.json
+- `.gitignore`: excluidos artefactos de índices (`.codegraph/`, `.gitnexus/`,
+  `repomix-output.*`)
+
+### Removed
+- `commands/` (migrados a `skills/` — los commands son legacy en el ecosistema actual)
+- Templates huérfanos en `templates/claude-code-framework/` (nunca referenciados;
+  su contenido vive ahora en `rules/`)
+- Hooks frágiles de `settings.json` (TTS pico2wave/paplay específico de Linux) —
+  reemplazados por los hooks distribuibles del plugin
+
+### Nota sobre 1.5.0
+La versión 1.5.0 (soporte multiidioma) se publicó sin entrada en este CHANGELOG;
+sus cambios están descritos en el CLAUDE.md de esa versión.
+
+---
+
 ## [1.4.0] - 2025-12-22
 
 ### Added
@@ -156,6 +215,6 @@ Este proyecto utiliza [Semantic Versioning](https://semver.org/lang/es/):
 ## Enlaces
 
 - [Documentación Completa](./docs/framework-claude-code.md)
-- [Repositorio](https://github.com/YOUR_USERNAME/claude-context-framework)
-- [Issues](https://github.com/YOUR_USERNAME/claude-context-framework/issues)
-- [Pull Requests](https://github.com/YOUR_USERNAME/claude-context-framework/pulls)
+- [Repositorio](https://github.com/ljham/context-flow-framework)
+- [Issues](https://github.com/ljham/context-flow-framework/issues)
+- [Pull Requests](https://github.com/ljham/context-flow-framework/pulls)

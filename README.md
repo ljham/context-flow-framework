@@ -1,6 +1,6 @@
 # Context Optimization Framework
 
-![Version](https://img.shields.io/badge/version-1.3.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Claude Code](https://img.shields.io/badge/claude--code-%3E%3D1.0.0-purple)
 
@@ -35,7 +35,7 @@
 ```bash
 # Instalar en cualquier proyecto
 cd tu-proyecto
-claude plugins install github:YOUR_USERNAME/claude-context-framework
+claude plugins install github:ljham/context-flow-framework
 
 # Verificar instalación
 ls .claude/agents/  # Deberían aparecer 11 agentes
@@ -311,8 +311,8 @@ Este framework fue inspirado por el video ["Deep Dive en Cloud Code"](https://yo
 
 ## 📞 Soporte
 
-- 🐛 **Issues:** [GitHub Issues](https://github.com/YOUR_USERNAME/claude-context-framework/issues)
-- 💬 **Discusiones:** [GitHub Discussions](https://github.com/YOUR_USERNAME/claude-context-framework/discussions)
+- 🐛 **Issues:** [GitHub Issues](https://github.com/ljham/context-flow-framework/issues)
+- 💬 **Discusiones:** [GitHub Discussions](https://github.com/ljham/context-flow-framework/discussions)
 - 📧 **Email:** context-framework@example.com
 
 ---
@@ -330,7 +330,7 @@ Este framework fue inspirado por el video ["Deep Dive en Cloud Code"](https://yo
 
 ## ⭐ Métricas del Proyecto
 
-**Versión Actual:** 1.3.0
+**Versión Actual:** 2.0.0
 **Última Actualización:** 2025-12-14
 **Subagentes:** 11
 **Comandos Slash:** 4
@@ -341,7 +341,7 @@ Este framework fue inspirado por el video ["Deep Dive en Cloud Code"](https://yo
 
 **¿Te gustó este framework?** Dale una ⭐ en GitHub y compártelo con tu equipo!
 
-**¿Encontraste un bug?** Abre un [issue](https://github.com/YOUR_USERNAME/claude-context-framework/issues/new) y lo revisaremos pronto.
+**¿Encontraste un bug?** Abre un [issue](https://github.com/ljham/context-flow-framework/issues/new) y lo revisaremos pronto.
 
 **¿Quieres contribuir?** Lee [CONTRIBUTING.md](./CONTRIBUTING.md) y únete a la comunidad!
 

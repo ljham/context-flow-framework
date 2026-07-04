@@ -2,14 +2,14 @@
     "name": "context-flow-framework",
     "owner": {
         "name": "ljham",
-        "email": "ljham@example.com"
+        "email": "ljham@users.noreply.github.com"
     },
     "plugins": [
         {
             "name": "context-flow-framework",
             "source": "./",
-            "description": "Framework profesional de optimización de contexto con 11 subagentes especializados para desarrollo con Claude Code. Reduce consumo de tokens 80-90%",
-            "version": "1.3.0",
+            "description": "Framework de desarrollo asistido por IA para Claude Code: subagentes planificadores especializados, skills de workflow, hooks de calidad deterministas y bootstrap de inteligencia de código.",
+            "version": "2.0.0",
             "author": {
                 "name": "ljham"
             },

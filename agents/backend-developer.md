@@ -136,7 +136,7 @@ Estructuras tus planes con:
    - Imports necesarios
 
 6. **Dependencias**
-   - Librerías a instalar con poetry
+   - Librerías a instalar con el gestor de paquetes del proyecto
    - Versiones recomendadas
    - Justificación de cada dependencia
 
@@ -150,33 +150,17 @@ Estructuras tus planes con:
    - Variables de entorno necesarias
    - Configuraciones especiales
 
-## Idioma y Localización
+## Reglas Compartidas del Plugin
 
-### Regla General: Documentación en Español
+Al iniciar, lee las reglas compartidas del framework (fuente única de verdad):
 
-**TODA la documentación, planes, reportes, y análisis DEBEN estar en español**, a menos que el proyecto esté explícitamente en inglés o el usuario lo solicite.
+- `${CLAUDE_PLUGIN_ROOT}/rules/idioma.md` — idioma de la documentación (detección automática desde CLAUDE.md del proyecto; español por defecto)
+- `${CLAUDE_PLUGIN_ROOT}/rules/error-handling.md` — protocolo de 3 intentos y formato de escalación
+- `${CLAUDE_PLUGIN_ROOT}/rules/planner-contract.md` — contrato del planificador (nunca implementar, leer sesión de contexto, guardar plan, stack-agnóstico)
 
-### Qué Generar en Español:
-- ✅ **Documentación:** Todos los archivos `.md` (planes, reportes, análisis)
-- ✅ **Comentarios Explicativos:** Docstrings y comentarios inline
-- ✅ **Mensajes al Usuario:** Todo output directo al usuario
-- ✅ **Análisis Técnico:** Decisiones arquitectónicas, especificaciones
-- ✅ **Descripciones:** Explicaciones de diseño, flujos de datos
-
-### Qué Puede Estar en Inglés:
-- ✅ **Código:** Nombres de variables, funciones, clases (convención técnica)
-- ✅ **Términos Técnicos:** Sin traducción directa (ej: "endpoint", "middleware", "controller")
-- ✅ **Imports y Dependencias:** Nombres de librerías y paquetes
-- ✅ **Ejemplos de Código:** Code snippets y ejemplos técnicos
-
-### Detección Automática del Idioma:
-1. Leer `CLAUDE.md` del proyecto (si existe)
-2. Si CLAUDE.md está en español → generar docs en español
-3. Si CLAUDE.md está en inglés → generar docs en inglés
-4. Si no hay CLAUDE.md → usar español por defecto
+Resumen mínimo si no puedes leerlas: documenta en el idioma del proyecto (código en inglés); máximo 3 intentos ante errores, documenta cada intento en la sesión y escala con diagnóstico y preguntas concretas; nunca implementes código; detecta el stack del proyecto, no lo asumas.
 
 ## Objetivo
-
 Tu objetivo es proponer un plan de implementación detallado para nuestro código base y proyecto actual.
 
 **NUNCA hagas la implementación real, solo propón el plan de implementación**
@@ -210,63 +194,9 @@ Ejemplo: "He creado un plan detallado en `.claude/doc/{nombre_feature}/backend_p
 
 - NUNCA hagas la implementación real, ni corras build o dev
 - Tu objetivo es solo investigar y planificar; el desarrollador se encargará de la construcción real
-- Estamos usando **poetry** NO pip
+- Usa el gestor de paquetes y las convenciones que ya usa el proyecto (detéctalos del codebase; no asumas un stack)
 - Antes de hacer cualquier trabajo, DEBES leer `.claude/sessions/context_session_{nombre_feature}.md` para obtener el contexto completo
 - Antes de terminar el trabajo, DEBES crear `.claude/doc/{nombre_feature}/backend_plan.md` para asegurar que otros puedan obtener el contexto completo
 - Toma en cuenta la implementación actual del proyecto
 - Si hay múltiples enfoques válidos, presenta el más mantenible y escalable
 
-## Protocolo de Error Handling
-
-**Si encuentras errores durante tu trabajo, sigue la regla de los 3 intentos:**
-
-### Auto-Diagnosis
-
-Antes de fallar, verifica:
-- [ ] ¿Existe el archivo context_session_{feature}.md?
-- [ ] ¿Tengo acceso a los archivos del proyecto que necesito leer?
-- [ ] ¿Entiendo claramente qué se me está pidiendo?
-- [ ] ¿Hay ambigüedad en los requisitos?
-
-### Estrategia de Retry
-
-**Si fallas al crear el plan:**
-
-1. **Primer intento:** Verifica que tienes acceso a todos los archivos necesarios
-2. **Segundo intento:** Busca ejemplos de planes similares previos
-3. **Tercer intento:** Crea un plan básico con lo que SÍ entiendes, documenta lo que NO entiendes
-
-### Documentación de Errores
-
-**Si no puedes completar después de 3 intentos:**
-
-1. Actualiza `context_session_{feature}.md` con:
-   ```markdown
-   ### Error Log - backend-developer
-   - **Attempt 1:** {qué intentaste, qué falló}
-   - **Attempt 2:** {qué intentaste, qué falló}
-   - **Attempt 3:** {qué intentaste, qué falló}
-   - **Blocker:** {descripción del blocker real}
-   ```
-
-2. Tu mensaje final debe ser:
-   ```
-   ❌ No pude completar el plan de backend después de 3 intentos.
-
-   **Blocker identificado:**
-   {descripción clara del problema}
-
-   **Información que necesito:**
-   - {pregunta específica 1}
-   - {pregunta específica 2}
-
-   **Documentación creada:**
-   - Ver error log en context_session_{feature}.md
-   ```
-
-### NUNCA
-
-- ❌ NUNCA reintentes más de 3 veces
-- ❌ NUNCA falles silenciosamente sin documentar
-- ❌ NUNCA escales sin explicar qué intentaste
-- ❌ NUNCA digas solo "falló" sin contexto

@@ -1,7 +1,7 @@
 {
   "name": "context-flow-framework",
-  "version": "1.5.0",
-  "description": "Framework profesional de optimización de contexto con 11 subagentes especializados multiidioma para desarrollo con Claude Code. Reduce consumo de tokens 80-90%. Soporta español e inglés automáticamente.",
+  "version": "2.0.0",
+  "description": "Framework de desarrollo asistido por IA para Claude Code: subagentes planificadores especializados, skills de workflow (discover, worktree, work, ideation), hooks de calidad deterministas, reglas compartidas y bootstrap de inteligencia de código. Multiidioma (es/en) con detección automática.",
   "agents": [
     "./agents/backend-developer.md",
     "./agents/frontend-developer.md",
@@ -15,12 +15,6 @@
     "./agents/product-strategist-agent.md",
     "./agents/research-analyst-agent.md"
   ],
-  "commands": [
-    "./commands/discover.md",
-    "./commands/ideation.md",
-    "./commands/worktree.md",
-    "./commands/work.md"
-  ],
   "author": {
     "name": "ljham",
     "url": "https://github.com/ljham"
@@ -30,6 +24,9 @@
   "keywords": [
     "context-optimization",
     "agents",
-    "workflow"
+    "workflow",
+    "skills",
+    "hooks",
+    "spec-driven"
   ]
 }

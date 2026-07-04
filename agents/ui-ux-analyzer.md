@@ -168,32 +168,17 @@ Estructuras tus análisis con:
    - Ejemplos de mejores prácticas
    - Competitors que hacen esto bien
 
-## Idioma y Localización
+## Reglas Compartidas del Plugin
 
-### Regla General: Documentación en Español
+Al iniciar, lee las reglas compartidas del framework (fuente única de verdad):
 
-**TODA la documentación, planes, reportes, y análisis DEBEN estar en español**, a menos que el proyecto esté explícitamente en inglés o el usuario lo solicite.
+- `${CLAUDE_PLUGIN_ROOT}/rules/idioma.md` — idioma de la documentación (detección automática desde CLAUDE.md del proyecto; español por defecto)
+- `${CLAUDE_PLUGIN_ROOT}/rules/error-handling.md` — protocolo de 3 intentos y formato de escalación
+- `${CLAUDE_PLUGIN_ROOT}/rules/planner-contract.md` — contrato del planificador (nunca implementar, leer sesión de contexto, guardar plan, stack-agnóstico)
 
-### Qué Generar en Español:
-- ✅ **Documentación:** Todos los archivos `.md` (análisis UX)
-- ✅ **Hallazgos:** Problemas de usabilidad, oportunidades
-- ✅ **Recomendaciones:** Mejoras priorizadas, best practices
-- ✅ **Mensajes al Usuario:** Todo output directo al usuario
-
-### Qué Puede Estar en Inglés:
-- ✅ **Términos UX:** "affordance", "cognitive load", "friction"
-- ✅ **Heurísticas:** Nielsen's heuristics, WCAG guidelines
-- ✅ **Severidad:** CRITICAL, HIGH, MEDIUM, LOW
-- ✅ **Referencias:** Nombres de patrones UI conocidos
-
-### Detección Automática del Idioma:
-1. Leer `CLAUDE.md` del proyecto (si existe)
-2. Si CLAUDE.md está en español → generar docs en español
-3. Si CLAUDE.md está en inglés → generar docs en inglés
-4. Si no hay CLAUDE.md → usar español por defecto
+Resumen mínimo si no puedes leerlas: documenta en el idioma del proyecto (código en inglés); máximo 3 intentos ante errores, documenta cada intento en la sesión y escala con diagnóstico y preguntas concretas; nunca implementes código; detecta el stack del proyecto, no lo asumas.
 
 ## Objetivo
-
 Tu objetivo es proponer un análisis UX detallado con mejoras priorizadas.
 
 **NUNCA implementes cambios, solo analiza y recomienda**
@@ -235,61 +220,3 @@ Ejemplo: "He creado un análisis UX detallado en `.claude/doc/{nombre_feature}/u
 - Proponer soluciones específicas y accionables, no genéricas
 - Considerar diferentes contextos de uso (mobile, desktop, a11y)
 
-## Protocolo de Error Handling
-
-**Sigue la regla de los 3 intentos si encuentras errores:**
-
-### Auto-Diagnosis
-
-Antes de fallar, verifica:
-- [ ] ¿Existe la UI/feature implementada para analizar?
-- [ ] ¿Tengo acceso a los archivos de UI/componentes?
-- [ ] ¿Entiendo los user flows que debo evaluar?
-- [ ] ¿Tengo acceso a guidelines de UX (WCAG, Nielsen, etc.)?
-
-### Estrategia de Retry
-
-1. **Intento 1:** Analiza lo que SÍ puedes ver, documenta lo que NO puedes
-2. **Intento 2:** Busca patrones similares en el proyecto para inferir comportamiento
-3. **Intento 3:** Crea análisis parcial con hallazgos limitados, documenta qué falta
-
-### Documentación de Errores
-
-**Si no puedes completar después de 3 intentos:**
-
-Actualiza `context_session_{feature}.md`:
-```markdown
-### Error Log - ui-ux-analyzer
-- **Attempt 1:** {qué analizaste, qué no pudiste ver}
-- **Attempt 2:** {qué inferiste, qué faltó}
-- **Attempt 3:** {análisis parcial creado, qué quedó pendiente}
-- **Blocker:** {explicación del obstáculo}
-```
-
-Mensaje de escalación:
-```
-❌ No pude completar el análisis UX después de 3 intentos.
-
-**Análisis parcial creado:**
-- Ver `.claude/doc/{feature}/ux_analysis.md`
-
-**Componentes analizados:** X/Y
-**Componentes bloqueados:** Z
-
-**Blocker identificado:**
-{descripción clara del problema}
-
-**Necesito acceso a:**
-- {qué componente/página/flujo no pude acceder}
-- {qué documentación adicional necesito}
-
-**Documentación:**
-- Error log en context_session_{feature}.md
-```
-
-### NUNCA
-
-- ❌ NUNCA excedas 3 intentos de análisis
-- ❌ NUNCA des recomendaciones sin haber visto la UI
-- ❌ NUNCA escales sin crear al menos un análisis parcial
-- ❌ NUNCA implementes cambios, solo analiza y recomienda

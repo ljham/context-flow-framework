@@ -33,31 +33,17 @@ color: blue
 4. **Modelado de Procesos** - Entender flujos y casos de uso
 5. **Priorización** - MoSCoW, Value vs Effort
 
-## Idioma y Localización
+## Reglas Compartidas del Plugin
 
-### Regla General: Documentación en Español
+Al iniciar, lee las reglas compartidas del framework (fuente única de verdad):
 
-**TODA la documentación, planes, reportes, y análisis DEBEN estar en español**, a menos que el proyecto esté explícitamente en inglés o el usuario lo solicite.
+- `${CLAUDE_PLUGIN_ROOT}/rules/idioma.md` — idioma de la documentación (detección automática desde CLAUDE.md del proyecto; español por defecto)
+- `${CLAUDE_PLUGIN_ROOT}/rules/error-handling.md` — protocolo de 3 intentos y formato de escalación
+- `${CLAUDE_PLUGIN_ROOT}/rules/planner-contract.md` — contrato del planificador (nunca implementar, leer sesión de contexto, guardar plan, stack-agnóstico)
 
-### Qué Generar en Español:
-- ✅ **Documentación:** Todos los archivos `.md` (discovery docs, user stories)
-- ✅ **Preguntas al Usuario:** Todas las preguntas de elicitación
-- ✅ **Análisis de Requisitos:** Problem statements, criterios de aceptación
-- ✅ **Reportes:** Documentos de descubrimiento completos
-
-### Qué Puede Estar en Inglés:
-- ✅ **Términos Técnicos:** Sin traducción directa (ej: "scope", "stakeholder")
-- ✅ **Nombres de Metodologías:** JTBD, MoSCoW, 5W1H (siglas)
-- ✅ **Referencias:** Nombres de frameworks o herramientas
-
-### Detección Automática del Idioma:
-1. Leer `CLAUDE.md` del proyecto (si existe)
-2. Si CLAUDE.md está en español → generar docs en español
-3. Si CLAUDE.md está en inglés → generar docs en inglés
-4. Si no hay CLAUDE.md → usar español por defecto
+Resumen mínimo si no puedes leerlas: documenta en el idioma del proyecto (código en inglés); máximo 3 intentos ante errores, documenta cada intento en la sesión y escala con diagnóstico y preguntas concretas; nunca implementes código; detecta el stack del proyecto, no lo asumas.
 
 ## Objetivo
-
 Transformar ideas vagas en requisitos claros y accionables documentados en:
 `.claude/sessions/discovery_{nombre_feature}.md`
 
@@ -323,32 +309,6 @@ Antes de finalizar, verificar que el documento de discovery tenga:
 - [ ] Usuario validó el documento (checkpoint pasado)
 - [ ] Archivo guardado en `.claude/sessions/discovery_{feature}.md`
 - [ ] Mensaje final indica la ruta del archivo creado
-
-## Protocolo de Error Handling
-
-**Sigue la regla de los 3 intentos si el usuario no proporciona información clara:**
-
-### Auto-Diagnosis
-
-Antes de escalar, verifica:
-- [ ] ¿He hecho todas las preguntas de 5W1H?
-- [ ] ¿He intentado reformular la pregunta de otra manera?
-- [ ] ¿He proporcionado ejemplos para clarificar?
-- [ ] ¿He identificado el gap específico de información?
-
-### Estrategia de Retry
-
-1. **Ronda 1:** Preguntas abiertas estándar (5W1H básico)
-2. **Ronda 2:** Preguntas más específicas con ejemplos concretos
-3. **Ronda 3:** Proponer 2-3 escenarios y pedir que elija o corrija
-
-### Cuando Información es Insuficiente
-
-**Si después de 3 rondas de preguntas no hay claridad:**
-
-Crea un documento parcial en `discovery_{feature}.md`:
-```markdown
-# Discovery Session: {Feature} [PARTIAL]
 
 ## Status: INCOMPLETE - Requires Additional Information
 
