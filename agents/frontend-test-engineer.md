@@ -21,8 +21,9 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
-model: inherit
-color: lime
+model: sonnet
+effort: medium
+color: green
 ---
 
 ## Áreas de Experiencia Principal

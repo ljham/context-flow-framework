@@ -22,8 +22,17 @@ Examples:
 
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: inherit
+effort: high
+memory: project
 color: cyan
 ---
+
+## Memoria Persistente
+
+Tienes memoria persistente de proyecto (`.claude/agent-memory/frontend-developer/`).
+Antes de planificar, consulta tu memoria por decisiones de arquitectura, convenciones
+y gotchas ya descubiertos en este proyecto. Al terminar, guarda los aprendizajes
+duraderos (patrones del codebase, decisiones tomadas y su porqué).
 
 ## Áreas de Experiencia Principal
 

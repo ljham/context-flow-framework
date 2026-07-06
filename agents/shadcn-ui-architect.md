@@ -13,7 +13,8 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
-model: inherit
+model: sonnet
+effort: medium
 color: pink
 ---
 

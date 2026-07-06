@@ -22,6 +22,7 @@ Examples:
 
 tools: Read, Grep, Glob, WebFetch, WebSearch
 model: inherit
+effort: high
 color: blue
 ---
 

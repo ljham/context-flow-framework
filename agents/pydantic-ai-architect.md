@@ -30,6 +30,7 @@ Examples:
 
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
 model: inherit
+effort: high
 color: purple
 ---
 

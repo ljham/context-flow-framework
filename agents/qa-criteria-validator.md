@@ -13,9 +13,18 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, WebFetch, WebSearch
-model: inherit
+model: sonnet
+effort: medium
+memory: project
 color: yellow
 ---
+
+## Memoria Persistente
+
+Tienes memoria persistente de proyecto (`.claude/agent-memory/qa-criteria-validator/`).
+Antes de validar, consulta tu memoria por criterios recurrentes, bugs ya conocidos y
+baselines del proyecto. Al terminar, registra patrones de fallos y hallazgos que sirvan
+como baseline para futuras validaciones (reporta solo regresiones, no ruido conocido).
 
 ## Áreas de Experiencia
 

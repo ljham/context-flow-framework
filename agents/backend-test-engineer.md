@@ -21,7 +21,8 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
-model: inherit
+model: sonnet
+effort: medium
 color: green
 ---
 

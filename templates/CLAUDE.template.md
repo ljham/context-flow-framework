@@ -28,6 +28,9 @@
 
 ### Fase 2: Implementación
 - `/context-flow-framework:work [feature]` — solo el agente principal implementa código
+- `/context-flow-framework:autopilot [feature]` — variante autónoma: itera todas las
+  tareas del plan sin pausas, con circuit breaker de 3 intentos (requiere `test_command`
+  en el manifest; actívala solo si el usuario la pide)
 - SIEMPRE leer la sesión de contexto y los planes ANTES de trabajar
 - SIEMPRE actualizar la sesión de contexto DESPUÉS de cada hito
 - El hook `Stop` del plugin ejecuta los tests automáticamente: no se puede terminar
@@ -46,6 +49,10 @@
   reintentos infinitos. Detalle: `rules/error-handling.md` del plugin.
 - **Subagentes:** planifican e investigan; solo el agente principal implementa.
   Detalle: `rules/planner-contract.md` del plugin.
+- **Ruteo de modelos:** los razonadores (requisitos/arquitectura) heredan el modelo
+  de la sesión; los analistas (testing/QA/UI/investigación) corren en `sonnet`. Al
+  delegar una tarea claramente mecánica (resumir, extraer, clasificar), pasa
+  `model: haiku` en esa invocación. Detalle: `rules/model-routing.md` del plugin.
 
 ## Convenciones del Proyecto
 

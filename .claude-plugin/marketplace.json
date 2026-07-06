@@ -1,5 +1,6 @@
 {
     "name": "context-flow-framework",
+    "description": "Marketplace del Context Flow Framework: plugin de desarrollo asistido por IA para Claude Code con subagentes planificadores, skills de workflow y hooks de calidad deterministas.",
     "owner": {
         "name": "ljham",
         "email": "ljham@users.noreply.github.com"

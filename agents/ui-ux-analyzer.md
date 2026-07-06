@@ -13,7 +13,8 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, WebFetch, WebSearch
-model: inherit
+model: sonnet
+effort: medium
 color: purple
 ---
 

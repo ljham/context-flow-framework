@@ -35,10 +35,39 @@ Release de fundación de la v2, alineada con el estado del arte 2026 (ver
 - **CI** (`.github/workflows/validate.yml` + `scripts/validate_plugin.py`):
   validación estructural de manifiestos, frontmatter, hooks, scripts y placeholders
 
+### Added (post-fundación)
+- **Ruteo de modelos por costo** (`rules/model-routing.md` + frontmatter): tres
+  perfiles — razonadores (`model: inherit`, `effort: high`), analistas
+  (`model: sonnet`, `effort: medium`: shadcn-ui-architect, ui-ux-analyzer,
+  test-engineers, qa-criteria-validator, research-analyst) y tareas mecánicas
+  (`model: haiku` pasado por invocación desde el orquestador). Solo alias de
+  modelo, nunca IDs con fecha. Guía de delegación añadida al template
+- **Skill `/autopilot`**: modo loop autónomo sobre la Fase 2 — implementa todas las
+  tareas pendientes del plan verificando con el gate de tests en cada ciclo; requiere
+  `test_command` en el manifest; `disable-model-invocation: true` (solo el usuario
+  puede activarlo). Integra el patrón "Claude loops" del estado del arte usando los
+  guardrails existentes en lugar de archivos LOOP_INSTRUCTIONS artesanales
+- **Circuit breaker determinista en `stop-gate.sh`**: el hook administra el contador
+  `attempts` del manifest (diseño v2 §5.5) — incrementa en cada fallo, al 3º ordena
+  escalar al usuario con diagnóstico, del 4º en adelante abre el circuito (corrige el
+  bloqueo potencialmente infinito del gate original) y resetea a 0 con tests verdes
+
 ### Changed
 - Agentes **agnósticos de stack**: detectan el gestor de paquetes del proyecto
   (elimina "poetry NO pip" hardcodeado en agentes frontend)
 - `pydantic-ai-architect`: `model: opus` → `model: inherit`
+- **Perfiles razonador/analista en los 11 agentes**: `effort: high` para requisitos
+  y arquitectura (requirements-engineer, backend/frontend-developer,
+  pydantic-ai-architect, product-strategist) y `effort: medium` para análisis,
+  testing, QA e investigación — ruteo por dificultad sin hardcodear modelos
+- **Memoria persistente de proyecto** (`memory: project`) en `backend-developer`,
+  `frontend-developer` y `qa-criteria-validator`: acumulan convenciones, decisiones
+  y baselines de QA entre sesiones en `.claude/agent-memory/`
+- CLAUDE.md raíz reescrito como guía del repositorio del plugin (v2); el workflow
+  para proyectos de usuarios vive en `templates/CLAUDE.template.md`
+- README actualizado al flujo v2 (skills, hooks, manifest, roadmap v2.1–v2.4);
+  retirada la tabla de métricas sin instrumentar y el nombre unificado a
+  «Context Flow Framework»
 - `templates/CLAUDE.template.md`: reescrito slim (517 → ~70 líneas), referencia a
   reglas del plugin en lugar de duplicarlas
 - `/work` acepta argumento de feature y usa el puntero `ACTIVE` (elimina la
@@ -52,6 +81,8 @@ Release de fundación de la v2, alineada con el estado del arte 2026 (ver
 - Placeholders de plantilla sin sustituir (usuario de GitHub y email de ejemplo) en README, CHANGELOG y marketplace.json
 - `.gitignore`: excluidos artefactos de índices (`.codegraph/`, `.gitnexus/`,
   `repomix-output.*`)
+- Colores de agentes no soportados por la paleta oficial: `lime` → `green`
+  (frontend-test-engineer) y `teal` → `cyan` (research-analyst-agent)
 
 ### Removed
 - `commands/` (migrados a `skills/` — los commands son legacy en el ecosistema actual)

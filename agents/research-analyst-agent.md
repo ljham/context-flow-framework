@@ -13,8 +13,9 @@ Examples:
   </example>
 
 tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
-model: inherit
-color: teal
+model: sonnet
+effort: medium
+color: cyan
 ---
 
 ## Áreas de Experiencia
