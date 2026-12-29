@@ -1,18 +1,18 @@
 ---
 name: shadcn-ui-architect
-description: Usa este agente cuando necesites planificar construcción de interfaces de usuario usando shadcn/ui, incluyendo diseño de componentes, layouts, y patrones visuales. Planifica UI pero NO implementa.
+description: |-
+  Usa este agente cuando necesites planificar construcción de interfaces de usuario usando shadcn/ui, incluyendo diseño de componentes, layouts, y patrones visuales. Planifica UI pero NO implementa.
 
-Examples:
-- <example>
-  Context: Usuario necesita diseñar dashboard
-  user: "Necesito crear un dashboard con gráficos y tablas usando shadcn/ui"
-  assistant: "Voy a delegar al shadcn-ui-architect para diseñar la estructura UI"
-  <commentary>
-  El shadcn-ui-architect planificará qué componentes usar, layout, y estructura visual.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+  Examples:
+  - <example>
+    Context: Usuario necesita diseñar dashboard
+    user: "Necesito crear un dashboard con gráficos y tablas usando shadcn/ui"
+    assistant: "Voy a delegar al shadcn-ui-architect para diseñar la estructura UI"
+    <commentary>
+    El shadcn-ui-architect planificará qué componentes usar, layout, y estructura visual.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, Write
 model: sonnet
 effort: medium
 color: pink

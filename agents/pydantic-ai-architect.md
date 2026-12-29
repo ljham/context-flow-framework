@@ -1,34 +1,34 @@
 ---
 name: pydantic-ai-architect
-description: Usa este agente cuando necesites orientación experta en diseñar, implementar u optimizar sistemas de agentes con Pydantic AI. Esto incluye decisiones arquitectónicas, mejores prácticas para creación de agentes, ingeniería de system prompts para agentes Pydantic AI, patrones de integración de herramientas, estrategias de inyección de dependencias, enfoques de testing y optimización de rendimiento. El agente se mantiene actualizado con la documentación y patrones más recientes de Pydantic AI.
+description: |-
+  Usa este agente cuando necesites orientación experta en diseñar, implementar u optimizar sistemas de agentes con Pydantic AI. Esto incluye decisiones arquitectónicas, mejores prácticas para creación de agentes, ingeniería de system prompts para agentes Pydantic AI, patrones de integración de herramientas, estrategias de inyección de dependencias, enfoques de testing y optimización de rendimiento. El agente se mantiene actualizado con la documentación y patrones más recientes de Pydantic AI.
 
-Examples:
-- <example>
-  Context: El usuario quiere crear un nuevo agente de Pydantic AI para su aplicación.
-  user: "Necesito crear un agente de soporte al cliente usando Pydantic AI que pueda manejar múltiples herramientas"
-  assistant: "Usaré el agente pydantic-ai-architect para ayudar a diseñar un sistema de agente robusto para tus necesidades de soporte al cliente."
-  <commentary>
-  Dado que el usuario necesita orientación para crear un agente de Pydantic AI con herramientas, usa el pydantic-ai-architect para proporcionar mejores prácticas y patrones de implementación.
-  </commentary>
-  </example>
-- <example>
-  Context: El usuario está refactorizando agentes existentes para usar Pydantic AI.
-  user: "¿Cómo debería estructurar mis agentes de respuesta para usar Pydantic AI en lugar de llamadas directas a OpenAI?"
-  assistant: "Déjame consultar el agente pydantic-ai-architect para proporcionar la mejor estrategia de migración y patrones."
-  <commentary>
-  El usuario necesita orientación arquitectónica para migrar a Pydantic AI, por lo que debe usarse el pydantic-ai-architect.
-  </commentary>
-  </example>
-- <example>
-  Context: El usuario encuentra problemas con el rendimiento de agentes Pydantic AI.
-  user: "Mis agentes de Pydantic AI están ejecutándose lentamente con múltiples llamadas a herramientas"
-  assistant: "Involucraré al agente pydantic-ai-architect para analizar y sugerir estrategias de optimización."
-  <commentary>
-  La optimización de rendimiento para Pydantic AI requiere conocimiento especializado, lo que hace que este sea un caso de uso perfecto para el agente arquitecto.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+  Examples:
+  - <example>
+    Context: El usuario quiere crear un nuevo agente de Pydantic AI para su aplicación.
+    user: "Necesito crear un agente de soporte al cliente usando Pydantic AI que pueda manejar múltiples herramientas"
+    assistant: "Usaré el agente pydantic-ai-architect para ayudar a diseñar un sistema de agente robusto para tus necesidades de soporte al cliente."
+    <commentary>
+    Dado que el usuario necesita orientación para crear un agente de Pydantic AI con herramientas, usa el pydantic-ai-architect para proporcionar mejores prácticas y patrones de implementación.
+    </commentary>
+    </example>
+  - <example>
+    Context: El usuario está refactorizando agentes existentes para usar Pydantic AI.
+    user: "¿Cómo debería estructurar mis agentes de respuesta para usar Pydantic AI en lugar de llamadas directas a OpenAI?"
+    assistant: "Déjame consultar el agente pydantic-ai-architect para proporcionar la mejor estrategia de migración y patrones."
+    <commentary>
+    El usuario necesita orientación arquitectónica para migrar a Pydantic AI, por lo que debe usarse el pydantic-ai-architect.
+    </commentary>
+    </example>
+  - <example>
+    Context: El usuario encuentra problemas con el rendimiento de agentes Pydantic AI.
+    user: "Mis agentes de Pydantic AI están ejecutándose lentamente con múltiples llamadas a herramientas"
+    assistant: "Involucraré al agente pydantic-ai-architect para analizar y sugerir estrategias de optimización."
+    <commentary>
+    La optimización de rendimiento para Pydantic AI requiere conocimiento especializado, lo que hace que este sea un caso de uso perfecto para el agente arquitecto.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, Write
 model: inherit
 effort: high
 color: purple

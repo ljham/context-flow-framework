@@ -1,18 +1,18 @@
 ---
 name: ui-ux-analyzer
-description: Usa este agente para revisar y analizar UI/UX existente, identificar mejoras, problemas de usabilidad, y proponer optimizaciones. Analiza pero NO implementa cambios.
+description: |-
+  Usa este agente para revisar y analizar UI/UX existente, identificar mejoras, problemas de usabilidad, y proponer optimizaciones. Analiza pero NO implementa cambios.
 
-Examples:
-- <example>
-  Context: Usuario quiere mejorar UX de formulario
-  user: "Mi formulario de registro tiene baja conversión, necesito mejorarlo"
-  assistant: "Delegaré al ui-ux-analyzer para identificar problemas de UX"
-  <commentary>
-  El ui-ux-analyzer analizará el flujo, identificará friction points, y propondrá mejoras.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Usuario quiere mejorar UX de formulario
+    user: "Mi formulario de registro tiene baja conversión, necesito mejorarlo"
+    assistant: "Delegaré al ui-ux-analyzer para identificar problemas de UX"
+    <commentary>
+    El ui-ux-analyzer analizará el flujo, identificará friction points, y propondrá mejoras.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, Write
 model: sonnet
 effort: medium
 color: purple

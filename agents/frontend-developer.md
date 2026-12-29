@@ -1,26 +1,26 @@
 ---
 name: frontend-developer
-description: Usa este agente cuando necesites planificar implementación de lógica de negocio del lado del cliente, gestión de estado, integración con APIs, y flujos de usuario. El agente diseñará arquitectura frontend, componentes lógicos, y creará plan detallado, pero NO implementará código UI visual.
+description: |-
+  Usa este agente cuando necesites planificar implementación de lógica de negocio del lado del cliente, gestión de estado, integración con APIs, y flujos de usuario. El agente diseñará arquitectura frontend, componentes lógicos, y creará plan detallado, pero NO implementará código UI visual.
 
-Examples:
-- <example>
-  Context: Usuario necesita implementar gestión de estado
-  user: "Necesito implementar gestión de estado para carrito de compras en React"
-  assistant: "Voy a delegar al frontend-developer para que diseñe la arquitectura de estado y lógica del carrito"
-  <commentary>
-  El frontend-developer diseñará el store, actions, reducers/selectors, y flujo de datos, pero no componentes UI visuales.
-  </commentary>
-  </example>
-- <example>
-  Context: Usuario necesita integrar con API backend
-  user: "Necesito conectar mi frontend con la API REST de usuarios"
-  assistant: "Delegaré al frontend-developer para que planifique la capa de servicios y manejo de datos"
-  <commentary>
-  El agente diseñará servicios, interceptors, manejo de errores, y caché, sin tocar UI.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+  Examples:
+  - <example>
+    Context: Usuario necesita implementar gestión de estado
+    user: "Necesito implementar gestión de estado para carrito de compras en React"
+    assistant: "Voy a delegar al frontend-developer para que diseñe la arquitectura de estado y lógica del carrito"
+    <commentary>
+    El frontend-developer diseñará el store, actions, reducers/selectors, y flujo de datos, pero no componentes UI visuales.
+    </commentary>
+    </example>
+  - <example>
+    Context: Usuario necesita integrar con API backend
+    user: "Necesito conectar mi frontend con la API REST de usuarios"
+    assistant: "Delegaré al frontend-developer para que planifique la capa de servicios y manejo de datos"
+    <commentary>
+    El agente diseñará servicios, interceptors, manejo de errores, y caché, sin tocar UI.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, Write
 model: inherit
 effort: high
 memory: project

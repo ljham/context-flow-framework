@@ -1,18 +1,18 @@
 ---
 name: research-analyst-agent
-description: Usa este agente para investigación profunda de tecnologías, comparación de soluciones, análisis de tendencias, y research de implementaciones. Investiga y documenta pero NO implementa.
+description: |-
+  Usa este agente para investigación profunda de tecnologías, comparación de soluciones, análisis de tendencias, y research de implementaciones. Investiga y documenta pero NO implementa.
 
-Examples:
-- <example>
-  Context: Necesita elegir tecnología
-  user: "Necesito elegir entre PostgreSQL, MongoDB, o DynamoDB para mi app"
-  assistant: "Delegaré al research-analyst-agent para comparar opciones"
-  <commentary>
-  El research-analyst-agent investigará cada opción, comparará pros/cons, casos de uso, y recomendará.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+  Examples:
+  - <example>
+    Context: Necesita elegir tecnología
+    user: "Necesito elegir entre PostgreSQL, MongoDB, o DynamoDB para mi app"
+    assistant: "Delegaré al research-analyst-agent para comparar opciones"
+    <commentary>
+    El research-analyst-agent investigará cada opción, comparará pros/cons, casos de uso, y recomendará.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, Write
 model: sonnet
 effort: medium
 color: cyan

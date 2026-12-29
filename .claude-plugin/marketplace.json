@@ -10,7 +10,7 @@
             "name": "context-flow-framework",
             "source": "./",
             "description": "Framework de desarrollo asistido por IA para Claude Code: subagentes planificadores especializados, skills de workflow, hooks de calidad deterministas y bootstrap de inteligencia de código.",
-            "version": "2.0.0",
+            "version": "2.0.1",
             "author": {
                 "name": "ljham"
             },

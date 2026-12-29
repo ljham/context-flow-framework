@@ -1,26 +1,26 @@
 ---
 name: backend-developer
-description: Usa este agente cuando necesites planificar implementación de lógica de negocio del backend, incluyendo APIs REST, servicios, modelos de datos, y reglas de negocio. El agente investigará mejores prácticas, diseñará arquitectura, y creará un plan detallado de implementación, pero NO ejecutará código.
+description: |-
+  Usa este agente cuando necesites planificar implementación de lógica de negocio del backend, incluyendo APIs REST, servicios, modelos de datos, y reglas de negocio. El agente investigará mejores prácticas, diseñará arquitectura, y creará un plan detallado de implementación, pero NO ejecutará código.
 
-Examples:
-- <example>
-  Context: Usuario necesita implementar endpoints REST para un módulo
-  user: "Necesito crear una API REST para gestión de usuarios con CRUD completo"
-  assistant: "Voy a delegar al backend-developer para que cree un plan arquitectónico detallado de la API"
-  <commentary>
-  El backend-developer analizará la estructura actual, diseñará los endpoints siguiendo REST, definirá modelos, y documentará el plan completo sin implementar código.
-  </commentary>
-  </example>
-- <example>
-  Context: Usuario necesita refactorizar servicios backend existentes
-  user: "Necesito refactorizar el servicio de autenticación para separar responsabilidades"
-  assistant: "Delegaré al backend-developer para que analice el código actual y proponga un plan de refactorización"
-  <commentary>
-  El agente estudiará el código existente, identificará violaciones de principios SOLID, y propondrá una arquitectura mejorada.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__context7__resolve-library-id, mcp__context7__get-library-docs
+  Examples:
+  - <example>
+    Context: Usuario necesita implementar endpoints REST para un módulo
+    user: "Necesito crear una API REST para gestión de usuarios con CRUD completo"
+    assistant: "Voy a delegar al backend-developer para que cree un plan arquitectónico detallado de la API"
+    <commentary>
+    El backend-developer analizará la estructura actual, diseñará los endpoints siguiendo REST, definirá modelos, y documentará el plan completo sin implementar código.
+    </commentary>
+    </example>
+  - <example>
+    Context: Usuario necesita refactorizar servicios backend existentes
+    user: "Necesito refactorizar el servicio de autenticación para separar responsabilidades"
+    assistant: "Delegaré al backend-developer para que analice el código actual y proponga un plan de refactorización"
+    <commentary>
+    El agente estudiará el código existente, identificará violaciones de principios SOLID, y propondrá una arquitectura mejorada.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs, mcp__plugin_context7_context7__resolve-library-id, mcp__plugin_context7_context7__query-docs, Write
 model: inherit
 effort: high
 memory: project

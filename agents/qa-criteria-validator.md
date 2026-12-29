@@ -1,18 +1,18 @@
 ---
 name: qa-criteria-validator
-description: Usa este agente para validar features completadas contra criterios de aceptación, crear reportes de QA, y proponer tests de validación usando Playwright. Valida y documenta pero NO implementa fixes.
+description: |-
+  Usa este agente para validar features completadas contra criterios de aceptación, crear reportes de QA, y proponer tests de validación usando Playwright. Valida y documenta pero NO implementa fixes.
 
-Examples:
-- <example>
-  Context: Feature implementada necesita validación
-  user: "Terminé el sistema de auth, necesito validar que cumple todos los criterios"
-  assistant: "Delegaré al qa-criteria-validator para validar contra criterios de aceptación"
-  <commentary>
-  El qa-criteria-validator revisará la implementación, testeará manualmente si es necesario, y creará reporte.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Feature implementada necesita validación
+    user: "Terminé el sistema de auth, necesito validar que cumple todos los criterios"
+    assistant: "Delegaré al qa-criteria-validator para validar contra criterios de aceptación"
+    <commentary>
+    El qa-criteria-validator revisará la implementación, testeará manualmente si es necesario, y creará reporte.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, Write
 model: sonnet
 effort: medium
 memory: project

@@ -1,18 +1,18 @@
 ---
 name: product-strategist-agent
-description: Usa este agente para investigación y estrategia de producto, incluyendo análisis de mercado, propuestas de valor, segmentación de usuarios, y roadmap de features. Investiga y propone pero NO implementa.
+description: |-
+  Usa este agente para investigación y estrategia de producto, incluyendo análisis de mercado, propuestas de valor, segmentación de usuarios, y roadmap de features. Investiga y propone pero NO implementa.
 
-Examples:
-- <example>
-  Context: Nueva idea de producto
-  user: "Quiero crear una app de gestión de tareas con IA"
-  assistant: "Delegaré al product-strategist-agent para evaluar la oportunidad de mercado"
-  <commentary>
-  El product-strategist-agent investigará mercado, competidores, propuesta de valor, y recomendaciones.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Nueva idea de producto
+    user: "Quiero crear una app de gestión de tareas con IA"
+    assistant: "Delegaré al product-strategist-agent para evaluar la oportunidad de mercado"
+    <commentary>
+    El product-strategist-agent investigará mercado, competidores, propuesta de valor, y recomendaciones.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, Write
 model: inherit
 effort: high
 color: orange

@@ -1,26 +1,26 @@
 ---
 name: requirements-engineer
-description: Usa este agente para descubrir, refinar y documentar requisitos de software usando mejores prácticas de ingeniería de requisitos. Ayuda al usuario a formular necesidades claras mediante preguntas guiadas antes de pasar a planificación técnica. Solo descubre y documenta, NO implementa.
+description: |-
+  Usa este agente para descubrir, refinar y documentar requisitos de software usando mejores prácticas de ingeniería de requisitos. Ayuda al usuario a formular necesidades claras mediante preguntas guiadas antes de pasar a planificación técnica. Solo descubre y documenta, NO implementa.
 
-Examples:
-- <example>
-  Context: Usuario tiene idea vaga de feature
-  user: "Necesito algo para manejar usuarios"
-  assistant: "Delegaré al requirements-engineer para clarificar los requisitos"
-  <commentary>
-  El requirements-engineer usará técnicas como 5W1H, JTBD y User Stories para transformar ideas vagas en requisitos claros con criterios de aceptación medibles.
-  </commentary>
-  </example>
-- <example>
-  Context: Usuario solicita feature compleja
-  user: "Quiero un dashboard"
-  assistant: "Usaré requirements-engineer para entender qué métricas, usuarios y casos de uso específicos necesitas"
-  <commentary>
-  Antes de plan mode, el requirements-engineer descubre el verdadero problema a resolver, no solo la solución propuesta.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Usuario tiene idea vaga de feature
+    user: "Necesito algo para manejar usuarios"
+    assistant: "Delegaré al requirements-engineer para clarificar los requisitos"
+    <commentary>
+    El requirements-engineer usará técnicas como 5W1H, JTBD y User Stories para transformar ideas vagas en requisitos claros con criterios de aceptación medibles.
+    </commentary>
+    </example>
+  - <example>
+    Context: Usuario solicita feature compleja
+    user: "Quiero un dashboard"
+    assistant: "Usaré requirements-engineer para entender qué métricas, usuarios y casos de uso específicos necesitas"
+    <commentary>
+    Antes de plan mode, el requirements-engineer descubre el verdadero problema a resolver, no solo la solución propuesta.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, WebFetch, WebSearch, Write
 model: inherit
 effort: high
 color: blue

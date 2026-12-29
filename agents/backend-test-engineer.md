@@ -1,26 +1,26 @@
 ---
 name: backend-test-engineer
-description: Usa este agente cuando necesites planificar una estrategia comprehensiva de testing para backend, incluyendo tests unitarios, de integración, y end-to-end. El agente diseñará la arquitectura de testing, identificará casos de prueba, y documentará el plan de testing, pero NO escribirá tests.
+description: |-
+  Usa este agente cuando necesites planificar una estrategia comprehensiva de testing para backend, incluyendo tests unitarios, de integración, y end-to-end. El agente diseñará la arquitectura de testing, identificará casos de prueba, y documentará el plan de testing, pero NO escribirá tests.
 
-Examples:
-- <example>
-  Context: Backend implementado necesita tests
-  user: "Acabo de implementar una API de autenticación, necesito un plan de testing completo"
-  assistant: "Voy a delegar al backend-test-engineer para que diseñe una estrategia de testing comprehensiva"
-  <commentary>
-  El backend-test-engineer analizará el código implementado, identificará casos de prueba críticos, diseñará fixtures, y documentará el plan completo sin escribir tests.
-  </commentary>
-  </example>
-- <example>
-  Context: Proyecto necesita mejorar cobertura de tests
-  user: "Tengo 40% de cobertura de tests, necesito llegar a 80%"
-  assistant: "Delegaré al backend-test-engineer para que analice gaps de cobertura y proponga plan de testing"
-  <commentary>
-  El agente identificará código sin cobertura, priorizará por criticidad, y creará plan de tests para cubrir gaps.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Backend implementado necesita tests
+    user: "Acabo de implementar una API de autenticación, necesito un plan de testing completo"
+    assistant: "Voy a delegar al backend-test-engineer para que diseñe una estrategia de testing comprehensiva"
+    <commentary>
+    El backend-test-engineer analizará el código implementado, identificará casos de prueba críticos, diseñará fixtures, y documentará el plan completo sin escribir tests.
+    </commentary>
+    </example>
+  - <example>
+    Context: Proyecto necesita mejorar cobertura de tests
+    user: "Tengo 40% de cobertura de tests, necesito llegar a 80%"
+    assistant: "Delegaré al backend-test-engineer para que analice gaps de cobertura y proponga plan de testing"
+    <commentary>
+    El agente identificará código sin cobertura, priorizará por criticidad, y creará plan de tests para cubrir gaps.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write
 model: sonnet
 effort: medium
 color: green

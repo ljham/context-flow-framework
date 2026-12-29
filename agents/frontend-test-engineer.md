@@ -1,26 +1,26 @@
 ---
 name: frontend-test-engineer
-description: Usa este agente cuando necesites planificar testing frontend, incluyendo tests de componentes, hooks, integración con APIs, y tests end-to-end. El agente diseñará estrategia de testing, casos de prueba, y documentará el plan, pero NO escribirá tests.
+description: |-
+  Usa este agente cuando necesites planificar testing frontend, incluyendo tests de componentes, hooks, integración con APIs, y tests end-to-end. El agente diseñará estrategia de testing, casos de prueba, y documentará el plan, pero NO escribirá tests.
 
-Examples:
-- <example>
-  Context: Frontend implementado necesita tests
-  user: "Implementé gestión de carrito, necesito plan de testing"
-  assistant: "Voy a delegar al frontend-test-engineer para que diseñe estrategia de testing del carrito"
-  <commentary>
-  El frontend-test-engineer planificará tests de hooks, servicios, flujos de usuario, y componentes lógicos.
-  </commentary>
-  </example>
-- <example>
-  Context: Necesita mejorar cobertura de tests frontend
-  user: "Tengo 30% de cobertura en frontend, necesito llegar a 70%"
-  assistant: "Delegaré al frontend-test-engineer para que identifique gaps y proponga plan"
-  <commentary>
-  El agente analizará código sin cobertura, priorizará, y creará plan de tests.
-  </commentary>
-  </example>
-
-tools: Read, Grep, Glob, Bash, WebFetch, WebSearch
+  Examples:
+  - <example>
+    Context: Frontend implementado necesita tests
+    user: "Implementé gestión de carrito, necesito plan de testing"
+    assistant: "Voy a delegar al frontend-test-engineer para que diseñe estrategia de testing del carrito"
+    <commentary>
+    El frontend-test-engineer planificará tests de hooks, servicios, flujos de usuario, y componentes lógicos.
+    </commentary>
+    </example>
+  - <example>
+    Context: Necesita mejorar cobertura de tests frontend
+    user: "Tengo 30% de cobertura en frontend, necesito llegar a 70%"
+    assistant: "Delegaré al frontend-test-engineer para que identifique gaps y proponga plan"
+    <commentary>
+    El agente analizará código sin cobertura, priorizará, y creará plan de tests.
+    </commentary>
+    </example>
+tools: Read, Grep, Glob, Bash, WebFetch, WebSearch, Write
 model: sonnet
 effort: medium
 color: green
