@@ -4,11 +4,18 @@
 # (evolución portable del script ai-init; distribuido con el plugin)
 #
 # Indexa el proyecto con las herramientas disponibles (CodeGraph, GitNexus),
-# asegura .gitignore para los artefactos, y registra los MCPs en Claude Code.
+# asegura .gitignore para los artefactos de índices, excluye los artefactos de
+# Claude vía .git/info/exclude (local, no versionado), y registra los MCPs en
+# Claude Code.
 # Degrada con gracia: cada herramienta ausente genera un aviso, no un fallo.
 #
-# Uso: cff-init [ruta-proyecto] [--force]
-#   --force  reindexa GitNexus aunque el índice esté al día con HEAD
+# Uso: cff-init [ruta-proyecto] [--force] [--track-claude] [--gitnexus|--no-gitnexus]
+#   --gitnexus      activa GitNexus en este repo (queda en git config local);
+#                   por defecto está desactivado (licencia no comercial)
+#   --force         reindexa GitNexus aunque el índice esté al día con HEAD
+#   --track-claude  NO excluye los artefactos de Claude: quita sus entradas de
+#                   .git/info/exclude para poder commitearlos. Sin este flag,
+#                   cada ejecución las (re)añade.
 # ============================================================================
 set -uo pipefail
 
@@ -40,12 +47,65 @@ GITNEXUS_BIN="$(resolve_gitnexus || true)"
 REPOMIX_BIN="$(command -v repomix 2>/dev/null || true)"
 CLAUDE_JSON="${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json"
 
+# ── Ayuda ─────────────────────────────────────────────────────────────────────
+usage() {
+  cat <<'EOF'
+cff-init — Bootstrap de inteligencia de código para un proyecto
+
+Indexa el proyecto con las herramientas disponibles (CodeGraph, GitNexus),
+configura las exclusiones de git y registra los MCPs en Claude Code.
+Cada herramienta ausente genera un aviso, no un fallo.
+
+Uso:
+  cff-init [ruta-proyecto] [--force] [--track-claude] [--gitnexus|--no-gitnexus]
+  cff-init -h | --help
+
+Argumentos:
+  ruta-proyecto   Directorio del proyecto (default: directorio actual).
+                  Debe ser un repositorio git.
+
+Flags:
+  --force         Reconstruye los índices aunque no haya cambios.
+  --gitnexus      Activa GitNexus en este repo (se recuerda). Úsalo solo en
+                  proyectos sin fin comercial (PolyForm Noncommercial).
+  --no-gitnexus   Lo desactiva en este repo.
+  --track-claude  NO excluye los artefactos de Claude (.claude/, CLAUDE.md,
+                  CLAUDE.local.md, .mcp.json): quita sus entradas de
+                  .git/info/exclude para poder commitearlos. Sin este flag,
+                  cada ejecución las (re)añade.
+  -h, --help      Muestra esta ayuda y sale.
+
+Qué hace (4 pasos):
+  1/4  Exclusiones de git: índices (.codegraph/, .gitnexus/, repomix-output.*)
+       en .gitignore; artefactos de Claude en .git/info/exclude (local del
+       clon, no se commitea) salvo que uses --track-claude.
+  2/4  CodeGraph: init, sync, o reconstrucción si cambió la versión.
+  3/4  GitNexus (solo si está activado): analyze cuando cambian HEAD o los
+       archivos sin commit.
+  4/4  MCPs: registra repomix, codegraph y, si está activado, gitnexus en Claude Code (scope user).
+
+Ejemplos:
+  cff-init                          # inicializa el proyecto actual
+  cff-init ~/proyectos/mi-app       # inicializa otro proyecto
+  cff-init --force                  # fuerza reindexado de GitNexus
+  cff-init --gitnexus               # activa GitNexus (proyectos personales)
+  cff-init --track-claude           # permite commitear los archivos de Claude
+EOF
+}
+
 # ── Argumentos ────────────────────────────────────────────────────────────────
 FORCE=0
+TRACK_CLAUDE=0
+GITNEXUS_OPT=""
 PROJECT_DIR="$(pwd)"
 for a in "$@"; do
   case "$a" in
+    -h|--help) usage; exit 0 ;;
     --force) FORCE=1 ;;
+    --track-claude) TRACK_CLAUDE=1 ;;
+    --gitnexus) GITNEXUS_OPT=true ;;
+    --no-gitnexus) GITNEXUS_OPT=false ;;
+    --*) error "Flag desconocido: $a"; echo ""; usage; exit 1 ;;
     *) PROJECT_DIR="$a" ;;
   esac
 done
@@ -56,26 +116,88 @@ git rev-parse --git-dir > /dev/null 2>&1 || { error "No es un repositorio git. E
 
 WARNINGS=0
 
+# GitNexus es opt-in por repositorio (git config local, no se commitea)
+[[ -n "$GITNEXUS_OPT" ]] && git config --local cff.gitnexus "$GITNEXUS_OPT"
+USE_GITNEXUS="$(git config --local --bool cff.gitnexus 2>/dev/null || echo false)"
+
+# Huella del estado del código: HEAD + cambios sin commit + archivos nuevos
+fingerprint() {
+  (
+    cd "$(git rev-parse --show-toplevel)" || exit 1
+    "$GITNEXUS_BIN" --version
+    if git rev-parse --verify -q HEAD; then
+      git diff HEAD --binary
+      git ls-files -z -o --exclude-standard | xargs -0 -r sha1sum
+    else
+      git ls-files -z -co --exclude-standard | xargs -0 -r sha1sum
+    fi
+  ) 2>/dev/null | sha1sum | cut -d" " -f1
+}
+
 # ── .gitignore para artefactos de índices ─────────────────────────────────────
 ensure_gitignore() {
   local entry="$1"
   if [[ ! -f .gitignore ]] || ! grep -qxF "$entry" .gitignore; then
+    [[ -s .gitignore && -n "$(tail -c1 .gitignore)" ]] && echo >> .gitignore
     echo "$entry" >> .gitignore
     success "Añadido a .gitignore: $entry"
   fi
 }
-step "1/4 — .gitignore (artefactos de índices)"
+# Exclusión local del clon (.git/info/exclude): no se commitea ni queda visible
+# para el resto del equipo — usada para los artefactos de Claude.
+exclude_file_path() { echo "$(git rev-parse --git-common-dir)/info/exclude"; }
+ensure_exclude() {
+  local entry="$1"
+  local exclude_file
+  exclude_file="$(exclude_file_path)"
+  mkdir -p "$(dirname "$exclude_file")"
+  if [[ ! -f "$exclude_file" ]] || ! grep -qxF "$entry" "$exclude_file"; then
+    [[ -s "$exclude_file" && -n "$(tail -c1 "$exclude_file")" ]] && echo >> "$exclude_file"
+    echo "$entry" >> "$exclude_file"
+    success "Añadido a .git/info/exclude: $entry"
+  fi
+}
+remove_exclude() {
+  local entry="$1"
+  local exclude_file
+  exclude_file="$(exclude_file_path)"
+  [[ -f "$exclude_file" ]] || return 0
+  if grep -qxF "$entry" "$exclude_file"; then
+    grep -vxF "$entry" "$exclude_file" > "$exclude_file.tmp" && mv "$exclude_file.tmp" "$exclude_file"
+    success "Quitado de .git/info/exclude: $entry"
+  fi
+}
+CLAUDE_ARTIFACTS=(".claude/" "CLAUDE.md" "CLAUDE.local.md" ".mcp.json")
+step "1/4 — Exclusiones de git (índices y artefactos de Claude)"
 ensure_gitignore ".codegraph/"
 ensure_gitignore ".gitnexus/"
 ensure_gitignore "repomix-output.*"
+if [[ $TRACK_CLAUDE -eq 1 ]]; then
+  for entry in "${CLAUDE_ARTIFACTS[@]}"; do remove_exclude "$entry"; done
+  info "Artefactos de Claude versionables (--track-claude): git los verá como cualquier otro archivo"
+else
+  for entry in "${CLAUDE_ARTIFACTS[@]}"; do ensure_exclude "$entry"; done
+fi
 
 # ── CodeGraph ─────────────────────────────────────────────────────────────────
 step "2/4 — CodeGraph"
 if [[ -n "$CODEGRAPH_BIN" ]]; then
-  if [[ -d ".codegraph" ]]; then
-    "$CODEGRAPH_BIN" sync && success "CodeGraph sincronizado" || { warn "CodeGraph sync falló"; WARNINGS=$((WARNINGS+1)); }
+  # si el índice lo creó otra versión (o no se sabe cuál), se reconstruye entero
+  CG_MARKER=".codegraph/.cff-version"
+  CG_VERSION="$("$CODEGRAPH_BIN" --version 2>/dev/null)"
+  if [[ ! -f ".codegraph/codegraph.db" ]]; then
+    CG_ARGS=(init)
+  elif [[ $FORCE -eq 1 || "$(cat "$CG_MARKER" 2>/dev/null)" != "$CG_VERSION" ]]; then
+    CG_ARGS=(index -f)
   else
-    "$CODEGRAPH_BIN" init && success "CodeGraph inicializado" || { warn "CodeGraph init falló"; WARNINGS=$((WARNINGS+1)); }
+    CG_ARGS=(sync)
+  fi
+  if "$CODEGRAPH_BIN" "${CG_ARGS[@]}"; then
+    echo "$CG_VERSION" > "$CG_MARKER"
+    success "CodeGraph al día (${CG_ARGS[*]})"
+  else
+    warn "CodeGraph ${CG_ARGS[*]} falló"
+    WARNINGS=$((WARNINGS+1))
   fi
 else
   warn "codegraph no instalado — omitiendo (opcional)"
@@ -84,14 +206,17 @@ fi
 
 # ── GitNexus (con verificación de frescura contra HEAD) ──────────────────────
 step "3/4 — GitNexus"
-if [[ -n "$GITNEXUS_BIN" ]]; then
+if [[ "$USE_GITNEXUS" != "true" ]]; then
+  info "GitNexus desactivado en este repo (actívalo con --gitnexus si no es comercial)"
+elif [[ -n "$GITNEXUS_BIN" ]]; then
   MARKER=".gitnexus/.cff-last-head"
-  CURRENT_HEAD="$(git rev-parse HEAD 2>/dev/null || echo 'no-head')"
-  if [[ $FORCE -eq 0 && -f "$MARKER" && "$(cat "$MARKER" 2>/dev/null)" == "$CURRENT_HEAD" ]]; then
-    success "GitNexus ya indexado para HEAD actual. Usa --force para reindexar"
+  if [[ $FORCE -eq 0 && -f "$MARKER" && "$(cat "$MARKER" 2>/dev/null)" == "$(fingerprint)" ]]; then
+    success "GitNexus al día (sin cambios). Usa --force para reindexar"
   else
-    if "$GITNEXUS_BIN" analyze; then
-      mkdir -p .gitnexus && echo "$CURRENT_HEAD" > "$MARKER"
+    # --force: sin él, analyze puede omitir cambios que no tienen commit
+    if "$GITNEXUS_BIN" analyze --force; then
+      # la huella se toma después: analyze escribe CLAUDE.md y AGENTS.md
+      mkdir -p .gitnexus && fingerprint > "$MARKER"
       success "GitNexus indexado"
     else
       warn "GitNexus analyze falló"
@@ -129,8 +254,10 @@ register_mcp() {
   fi
 }
 [[ -n "$REPOMIX_BIN"   ]] && register_mcp repomix   "$REPOMIX_BIN" --mcp        || { warn "repomix no instalado — omitiendo"; WARNINGS=$((WARNINGS+1)); }
-[[ -n "$CODEGRAPH_BIN" ]] && register_mcp codegraph "$CODEGRAPH_BIN" serve --mcp
-[[ -n "$GITNEXUS_BIN"  ]] && register_mcp gitnexus  "$GITNEXUS_BIN" mcp
+[[ -n "$CODEGRAPH_BIN" ]] && register_mcp codegraph "$CODEGRAPH_BIN" serve --mcp || { warn "codegraph no instalado — omitiendo registro MCP"; WARNINGS=$((WARNINGS+1)); }
+if [[ "$USE_GITNEXUS" == "true" && -n "$GITNEXUS_BIN" ]]; then
+  register_mcp gitnexus "$GITNEXUS_BIN" mcp
+fi
 
 # ── Resumen ───────────────────────────────────────────────────────────────────
 echo ""
@@ -139,3 +266,19 @@ if [[ $WARNINGS -gt 0 ]]; then
 else
   success "Proyecto listo: índices de código y MCPs configurados"
 fi
+
+echo ""
+python3 -c "
+import json
+try:
+    d = json.load(open('$CLAUDE_JSON'))
+    for name in ['repomix', 'codegraph', 'gitnexus']:
+        if name in d.get('mcpServers', {}):
+            print(f'  \033[32m●\033[0m {name}: registrado')
+        else:
+            print(f'  \033[31m✘\033[0m {name}: NO registrado')
+except Exception as e:
+    print(f'  Error leyendo ~/.claude.json: {e}')
+" 2>/dev/null
+echo ""
+info "Abre Claude Code con: claude"
